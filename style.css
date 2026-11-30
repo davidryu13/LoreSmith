@@ -1,0 +1,121 @@
+/* LoreSmith look: soft gradient page, frosted main panel, white cards, pill controls.
+   Colors that differ per theme live in variables; app.py sets data-lore-theme="dark" on the root element in dark mode. */
+:root {
+  --lore-card: #ffffff;
+  --lore-panel: rgba(255, 255, 255, 0.62);
+  --lore-line: rgba(22, 21, 26, 0.07);
+  --lore-tint: rgba(22, 21, 26, 0.045);
+  --lore-muted: #77737a;
+  --lore-ink: #16151a;
+  --lore-ink-text: #ffffff;
+  --lore-shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 10px 30px rgba(20, 20, 30, 0.06);
+  --lore-page:
+    radial-gradient(110% 70% at 100% 100%, rgba(255, 138, 101, 0.75) 0%, rgba(255, 176, 140, 0.35) 35%, transparent 70%),
+    linear-gradient(180deg, #cfd3d6 0%, #e7e5e2 55%, #f3d9cb 100%);
+}
+:root[data-lore-theme="dark"] {
+  --lore-card: #1e1d21;
+  --lore-panel: rgba(24, 23, 27, 0.7);
+  --lore-line: rgba(255, 255, 255, 0.07);
+  --lore-tint: rgba(255, 255, 255, 0.06);
+  --lore-muted: #9c98a0;
+  --lore-ink: #f4efea;
+  --lore-ink-text: #16151a;
+  --lore-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --lore-page:
+    radial-gradient(110% 70% at 100% 100%, rgba(226, 104, 72, 0.45) 0%, rgba(150, 70, 60, 0.2) 40%, transparent 72%),
+    linear-gradient(180deg, #121115 0%, #17151a 60%, #2a1a18 100%);
+}
+
+/* Page and main panel */
+.stApp { background-image: var(--lore-page); background-attachment: fixed; }
+[data-testid="stHeader"] { background: transparent; }
+.stMainBlockContainer {
+  background: var(--lore-panel);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--lore-line);
+  border-radius: 28px;
+  box-shadow: var(--lore-shadow);
+  margin: 3.5rem 1.5rem 1.5rem;
+  width: auto;
+  align-self: stretch;
+  padding: 1.5rem 2.25rem 2rem !important;
+}
+
+/* Four-point sparkle used as the logo and hero mark */
+.lore-sparkle { display: block; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23ffb07f'/%3E%3Cstop offset='.5' stop-color='%23e6a3c6'/%3E%3Cstop offset='1' stop-color='%23c3b6ea' stop-opacity='.35'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M60 4C64 40 80 56 116 60 80 64 64 80 60 116 56 80 40 64 4 60 40 56 56 40 60 4Z' fill='url(%23g)'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Sidebar brand */
+.lore-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; }
+.lore-brand .lore-sparkle { width: 26px; height: 26px; }
+
+/* Tabs as a pill switcher */
+.stTabs [role="tablist"] {
+  gap: 0.25rem; width: fit-content; max-width: 100%; overflow-x: auto; padding: 4px; border: none;
+  background: var(--lore-tint); border-radius: 999px;
+}
+.stTabs [data-testid="stTab"] { border-radius: 999px; padding: 0.35rem 1rem; height: auto; }
+.stTabs [data-testid="stTab"][aria-selected="true"] { background: var(--lore-card); box-shadow: var(--lore-shadow); }
+.stTabs .react-aria-SelectionIndicator { display: none; }
+
+/* Welcome hero */
+.lore-hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+.lore-hero h1 { font-size: 2.6rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; margin: 0.75rem 0 0.25rem; padding: 0; }
+.lore-hero p { color: var(--lore-muted); margin: 0; }
+
+/* Action cards: the whole card is one invisible button */
+[class*="st-key-card_"] {
+  position: relative;
+  background: var(--lore-card);
+  border: 1px solid var(--lore-line) !important;
+  border-radius: 18px;
+  box-shadow: var(--lore-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+[class*="st-key-card_"]:hover { transform: translateY(-2px); }
+[class*="st-key-card_"]:has(button:focus-visible) { outline: 2px solid #e2704f; outline-offset: 2px; }
+[class*="st-key-cardbtn_"] { position: absolute; inset: 0; margin: 0; z-index: 1; width: 100% !important; }
+[class*="st-key-cardbtn_"] .stButton, [class*="st-key-cardbtn_"] .stButton > *,
+[class*="st-key-cardbtn_"] button { width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.lore-card { display: flex; flex-direction: column; gap: 0.2rem; }
+.lore-card b { margin-top: 0.9rem; font-weight: 600; }
+.lore-card small { color: var(--lore-muted); font-size: 0.85rem; line-height: 1.35; }
+.lore-icon {
+  font-family: "Material Symbols Rounded"; font-size: 22px; line-height: 40px; text-align: center;
+  width: 40px; height: 40px; border-radius: 12px; color: #c4553a;
+  background: linear-gradient(135deg, #ffe1cf, #f3d3ee);
+}
+
+/* Cards everywhere else: bordered containers, expanders, metrics, chat messages */
+[data-testid="stExpander"] details,
+[data-testid="stMetric"],
+.stMain [data-testid="stVerticalBlock"][class*="st-key-"]:not([class*="st-key-card_"]):not(.st-key-composer):not(.st-key-hero_cards) {
+  background: var(--lore-card);
+  border-radius: 16px;
+}
+[data-testid="stMetric"] { padding: 0.9rem 1.1rem; border: 1px solid var(--lore-line); box-shadow: var(--lore-shadow); }
+[data-testid="stExpander"] details { border-color: var(--lore-line); }
+
+/* Composer: input on top, pill buttons underneath */
+.st-key-composer {
+  background: var(--lore-card);
+  border: 1px solid var(--lore-line);
+  border-radius: 22px;
+  box-shadow: var(--lore-shadow);
+  padding: 0.6rem 0.75rem 0.75rem;
+}
+.st-key-composer [data-testid="stChatInput"],
+.st-key-composer [data-testid="stChatInput"] > div { border: none; background: transparent; box-shadow: none; }
+.st-key-composer [data-testid="stPopover"] button { background: var(--lore-tint); border: none; }
+[data-testid="stChatInputSubmitButton"] {
+  background: var(--lore-ink) !important; color: var(--lore-ink-text) !important; border-radius: 50%;
+}
+
+/* Primary buttons use the theme's ink color; in dark mode that fill is light, so the label must be dark */
+[data-testid^="stBaseButton-primary"] { color: var(--lore-ink-text) !important; }
+
+/* Phones: tighter panel, smaller heading */
+@media (max-width: 640px) {
+  .stMainBlockContainer { margin: 3.5rem 0.5rem 0.5rem; padding: 1rem !important; border-radius: 20px; }
+  .lore-hero h1 { font-size: 1.8rem; }
+}
